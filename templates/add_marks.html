@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Add Marks</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="sidebar">
+        <h2>SMS Admin</h2>
+        <a href="{{ url_for('dashboard') }}">Dashboard</a>
+        <a href="{{ url_for('view_students') }}">Students</a>
+        <a href="{{ url_for('logout') }}" style="margin-top:auto;">Logout</a>
+    </div>
+
+    <div class="main-content">
+        <h2>Add Marks for {{ student.fname }}</h2>
+        <div class="centered-form-box">
+            <form method="POST">
+                <div class="form-group">
+                    <label>Subject Name</label>
+                    <input type="text" name="subject" placeholder="e.g. DBMS" required>
+                </div>
+                <div class="form-group">
+                    <label>Score (Out of 100)</label>
+                    <input type="number" name="score" placeholder="e.g. 85" required>
+                </div>
+                <button type="submit" class="btn btn-primary">Save Marks</button>
+                <a href="{{ url_for('view_students') }}" style="margin-left:10px; color:#666;">Cancel</a>
+            </form>
+        </div>
+    </div>
+</body>
+</html>

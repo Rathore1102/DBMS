@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Edit Student</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <div class="sidebar">
+        <h2>SMS Admin</h2>
+        <a href="{{ url_for('dashboard') }}">Dashboard</a>
+        <a href="{{ url_for('view_students') }}">Students</a>
+        <a href="{{ url_for('logout') }}" style="margin-top:auto;">Logout</a>
+    </div>
+
+    <div class="main-content">
+        <h2 style="color: #4e73df; text-align: center;">Edit Student</h2>
+        
+        <div class="centered-form-box">
+            <form method="POST">
+                <div class="form-group">
+                    <label>First Name</label>
+                    <input type="text" name="fname" value="{{ student.fname }}" required>
+                </div>
+                <div class="form-group">
+                    <label>Last Name</label>
+                    <input type="text" name="lname" value="{{ student.lname }}" required>
+                </div>
+                <div class="form-group">
+                    <label>Email Address</label>
+                    <input type="email" name="email" value="{{ student.email }}" required>
+                </div>
+                <div class="form-group">
+                    <label>Department (Current: {{ student.dept }})</label>
+                    <select name="dept">
+                        <option value="CS" {% if student.dept == 'CS' %}selected{% endif %}>Computer Science</option>
+                        <option value="IT" {% if student.dept == 'IT' %}selected{% endif %}>Information Tech</option>
+                        <option value="EC" {% if student.dept == 'EC' %}selected{% endif %}>Electronics</option>
+                        <option value="ME" {% if student.dept == 'ME' %}selected{% endif %}>Mechanical</option>
+                    </select>
+                </div>
+                
+                <div style="margin-top: 30px;">
+                    <button type="submit" class="btn btn-primary" style="width: 100%;">Update Changes</button>
+                    <a href="{{ url_for('view_students') }}" style="display:block; text-align:center; margin-top:20px; color:#858796;">Cancel</a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+</body>
+</html>
